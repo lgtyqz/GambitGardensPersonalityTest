@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gambit Gardens Personality Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Jua&amp;display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scenery" aria-hidden="true"></div>
+    <main id="garden-cast-quiz" data-screen="intro">
+      <header class="mast">
+        <img class="brand" src="assets/GameLogo.png" alt="Gambit Gardens" />
+        <img class="mascot" src="assets/Snale.png" alt="" />
+        <img class="star" src="assets/Effect-Star.png" alt="" />
+        <img class="star" src="assets/Effect-Star.png" alt="" />
+        <img class="star" src="assets/Effect-Star.png" alt="" />
+        <img class="star" src="assets/Effect-Star.png" alt="" />
+        <span class="official">official</span>
+        <h1>Personality Test!</h1>
+      </header>
+      <div id="garden-scene">
+        <section class="intro" id="intro-screen">
+          <div class="carousel" aria-hidden="true">
+            <div class="ring">
+              <div class="critter">
+                <img src="assets/Snale.png" data-species="Snail" alt="" />
+              </div>
+              <div class="critter">
+                <img src="assets/Ladybug.png" data-species="Ladybug" alt="" />
+              </div>
+              <div class="critter">
+                <img src="assets/Bee.png" data-species="Bee" alt="" />
+              </div>
+              <div class="critter">
+                <img src="assets/Mole.png" data-species="Mole" alt="" />
+              </div>
+              <div class="critter">
+                <img src="assets/Earthworm.png" data-species="Worm" alt="" />
+              </div>
+              <div class="critter">
+                <img src="assets/Hedgehog.png" data-species="Hedgehog" alt="" />
+              </div>
+            </div>
+          </div>
+          <button class="cta-start" id="begin-quiz" type="button">
+            <span>Begin!</span>
+          </button>
+        </section>
+        <section class="question" id="question-screen" hidden>
+          <header class="question-header">
+            <p class="question-count"></p>
+            <h2 tabindex="-1"></h2>
+          </header>
+          <img class="question-art" alt="" />
+          <div class="choices"></div>
+          <button class="back" id="previous-question" type="button">
+            <span>← Back</span>
+          </button>
+        </section>
+        <section class="result" id="result-screen" hidden>
+          <h2 class="sr-only" tabindex="-1"></h2>
+          <p class="sr-only"></p>
+          <canvas width="1160" height="820" aria-hidden="true"></canvas>
+          <div class="result-actions">
+            <button class="cta" id="share-result" type="button" disabled>
+              <span>Share!</span>
+            </button>
+            <button class="cta" id="restart-quiz" type="button">
+              <span>Go again!</span>
+            </button>
+          </div>
+          <p class="share-status" role="status" hidden></p>
+          <a class="download" hidden>Download card PNG</a>
+        </section>
+      </div>
+      <template id="answer-template">
+        <button class="answer" type="button" aria-pressed="false">
+          <span></span>
+        </button>
+      </template>
+    </main>
+    <script src="quiz.js" defer></script>
+  </body>
+</html>
