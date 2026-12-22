@@ -309,6 +309,8 @@
     ]),
   );
   const imagePath = "assets/";
+  const nextQuestionArt = new Image();
+  nextQuestionArt.src = imagePath + questions[0].image;
   let picks = [],
     choice = null,
     started = false,
@@ -335,26 +337,29 @@
     moving = true;
     if (selected) selected.setAttribute("aria-pressed", "true");
     const slide = !reducedMotion.matches && typeof scene.animate === "function";
+    let fadeOut;
     if (slide) {
-      await scene
-        .animate(
-          [
-            { opacity: 1, transform: "translateX(0)" },
-            {
-              opacity: 0,
-              transform: "translateX(" + -14 * direction + "px)",
-            },
-          ],
-          { duration: 155, easing: "ease-in", fill: "forwards" },
-        )
-        .finished.then((animation) => animation.cancel());
+      fadeOut = scene.animate(
+        [
+          { opacity: 1, transform: "translateX(0)" },
+          {
+            opacity: 0,
+            transform: "translateX(" + -14 * direction + "px)",
+          },
+        ],
+        { duration: 155, easing: "ease-in", fill: "forwards" },
+      );
+      await fadeOut.finished;
     }
     change();
     const screen = draw();
     screen.querySelector("h2, button").focus({ preventScroll: true });
     window.scrollTo(0, 0);
-    if (slide) {
-      await scene.animate(
+    if (fadeOut) {
+      if (screen === questionScreen) {
+        await questionArt.decode().catch(() => {});
+      }
+      const fadeIn = scene.animate(
         [
           {
             opacity: 0,
@@ -363,7 +368,9 @@
           { opacity: 1, transform: "translateX(0)" },
         ],
         { duration: 240, easing: "cubic-bezier(.22,1,.36,1)" },
-      ).finished;
+      );
+      fadeOut.cancel();
+      await fadeIn.finished;
     }
     moving = false;
   }
@@ -373,6 +380,10 @@
     const extra = index === questions.length;
     const question = extra ? tieBreaker : questions[index];
     questionArt.src = imagePath + question.image;
+    if (!extra) {
+      const nextQuestion = questions[index + 1] ?? tieBreaker;
+      nextQuestionArt.src = imagePath + nextQuestion.image;
+    }
     questionScreen.querySelector(".question-count").textContent = extra
       ? "Tie-breaker"
       : "Q " + (index + 1) + "/" + questions.length;
