@@ -50,11 +50,10 @@
       "Wanna bet?",
     ],
   ];
-  const gardenPotArt = "Garden-pot-question-img.png";
   const questions = [
     {
       prompt: "What do you do on a free weekend afternoon?",
-      image: gardenPotArt,
+      image: "free-afternoon-question.png",
       answers: [
         {
           species: "Worm",
@@ -84,7 +83,7 @@
     },
     {
       prompt: "Someone outbids you by one gold. What do you say?",
-      image: gardenPotArt,
+      image: "bidding-question.png",
       answers: [
         {
           species: "Ladybug",
@@ -114,7 +113,7 @@
     },
     {
       prompt: "Your friends give you a tiny plot of land. What do you plant?",
-      image: gardenPotArt,
+      image: "Garden-pot-question-img.png",
       answers: [
         {
           species: "Hedgehog",
@@ -144,7 +143,7 @@
     },
     {
       prompt: "Your garden won an award! What's the best part?",
-      image: gardenPotArt,
+      image: "award-winning-question.png",
       answers: [
         {
           species: "Bee",
@@ -175,7 +174,7 @@
     {
       prompt:
         "It starts pouring halfway through your friend group's picnic. What do you do next?",
-      image: gardenPotArt,
+      image: "rain-question.png",
       answers: [
         {
           species: "Snail",
@@ -205,7 +204,7 @@
     },
     {
       prompt: "It's 2 AM. Whatcha doin?",
-      image: gardenPotArt,
+      image: "2-am-question.png",
       answers: [
         {
           species: "Mole",
@@ -235,7 +234,7 @@
     },
     {
       prompt: "What's a moment your friends will always remember about you?",
-      image: gardenPotArt,
+      image: "memory-friends-question.png",
       answers: [
         {
           species: "Hedgehog",
@@ -266,7 +265,7 @@
   ];
   const tieBreaker = {
     prompt: "One last question! Which do you value the most?",
-    image: gardenPotArt,
+    image: "tiebreaker-question.png",
     answers: [
       {
         species: "Snail",
