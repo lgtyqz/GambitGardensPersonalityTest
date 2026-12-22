@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -69,12 +69,34 @@
           <p class="sr-only"></p>
           <canvas width="1160" height="820" aria-hidden="true"></canvas>
           <div class="result-actions">
-            <button class="cta" id="share-result" type="button" disabled>
-              <span>Share!</span>
-            </button>
-            <button class="cta" id="restart-quiz" type="button">
-              <span>Go again!</span>
-            </button>
+            <div class="result-actions-row">
+              <button class="cta" id="share-result" type="button" disabled>
+                <span>Share!</span>
+              </button>
+              <button class="cta" id="restart-quiz" type="button">
+                <span>Go again!</span>
+              </button>
+            </div>
+            <div class="result-actions-row">
+              <a
+                class="cta"
+                id="play-itch"
+                href="https://lgtyqz.itch.io/gambit-gardens-demo"
+                target="_blank"
+                rel="noopener"
+              >
+                <span>Play Demo on Itch!</span>
+              </a>
+              <a
+                class="cta"
+                id="play-steam"
+                href="https://store.steampowered.com/app/5081930/Gambit_Gardens/"
+                target="_blank"
+                rel="noopener"
+              >
+                <span>Play on Steam!</span>
+              </a>
+            </div>
           </div>
           <p class="share-status" role="status" hidden></p>
           <a class="download" hidden>Download card PNG</a>
